@@ -448,6 +448,7 @@ export interface InputPensione {
   anniContributiVersati: number;   // years already contributed
   montanteAccumulato: number;      // accumulated contribution fund (0 if unknown)
   aliquotaContributiva: number;    // 33% for dipendenti (IVS totale datore+dipendente)
+  annoCorrente?: number;           // default: anno in corso (serve ai test)
 }
 
 export interface RisultatoPensione {
@@ -467,7 +468,7 @@ export interface RisultatoPensione {
  * Validi per il biennio 2025-2026 (Decreto del Ministero del Lavoro del 20 novembre 2024).
  * Fonte: INPS, Gazzetta Ufficiale.
  */
-const COEFFICIENTI_TRASFORMAZIONE: Record<number, number> = {
+export const COEFFICIENTI_TRASFORMAZIONE: Record<number, number> = {
   57: 0.04204,
   58: 0.04308,
   59: 0.04419,
@@ -483,6 +484,29 @@ const COEFFICIENTI_TRASFORMAZIONE: Record<number, number> = {
   69: 0.06024,
   70: 0.06257,
   71: 0.06510,
+};
+
+/**
+ * Coefficienti di trasformazione in vigore dal 1° gennaio 2027 (biennio 2027-2028).
+ * Decreto direttoriale Ministero del Lavoro di concerto con il MEF, 16 ottobre 2026, tabella allegata
+ * (letta il 2026-12-23): https://www.lavoro.gov.it/documenti-e-norme/normativa/decreto-direttoriale-16102026-coefficienti-trasformazione-montante
+ */
+export const COEFFICIENTI_TRASFORMAZIONE_2027: Record<number, number> = {
+  57: 0.04153,
+  58: 0.04254,
+  59: 0.04361,
+  60: 0.04475,
+  61: 0.04596,
+  62: 0.04725,
+  63: 0.04863,
+  64: 0.05009,
+  65: 0.05166,
+  66: 0.05334,
+  67: 0.05514,
+  68: 0.05707,
+  69: 0.05914,
+  70: 0.06139,
+  71: 0.06382,
 };
 
 /** Average GDP nominal growth rate for montante revaluation */
@@ -549,7 +573,11 @@ export function calcolaPensione(input: InputPensione): RisultatoPensione {
 
   // Get coefficiente di trasformazione
   const etaClamp = Math.max(57, Math.min(71, etaPensionamento));
-  const coefficienteTrasformazione = COEFFICIENTI_TRASFORMAZIONE[etaClamp] ?? 0.05608;
+  // Pensionamento con decorrenza dal 2027: tabella 2027-2028 (ultima pubblicata); nel 2026: tabella 2025-2026
+  const annoPensionamento = (input.annoCorrente ?? new Date().getFullYear()) + anniFuturi;
+  const coefficienteTrasformazione = annoPensionamento >= 2027
+    ? COEFFICIENTI_TRASFORMAZIONE_2027[etaClamp]
+    : COEFFICIENTI_TRASFORMAZIONE[etaClamp] ?? 0.05608;
 
   // Pensione lorda annua
   const pensioneAnnuaLorda = Math.round(montanteFinale * coefficienteTrasformazione * 100) / 100;

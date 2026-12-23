@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import CampoInput from '../ui/CampoInput';
-import { calcolaPensione } from '../../lib/finanz-engine';
+import { calcolaPensione, COEFFICIENTI_TRASFORMAZIONE_2027 } from '../../lib/finanz-engine';
 import { formatCurrency, formatPercent, formatNumber } from '../../lib/format-it';
 import { formatters } from '../../lib/format';
 import type { Lang } from '../../i18n/types';
@@ -318,6 +318,34 @@ export default function Pensione({ lang = 'it' }: { lang?: Lang }) {
           </div>
           <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
             {tr("Fonte: Decreto MEF 20 novembre 2023, Gazzetta Ufficiale.", "Source: MEF decree of 20 November 2023, Gazzetta Ufficiale.")}
+          </p>
+        </div>
+
+        {/* Coefficienti 2027-2028 (aggiunti il 2026-12-23, tabella 2025-2026 invariata sopra) */}
+        <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
+          <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">
+            {tr("Coefficienti di trasformazione (2027-2028)", "Conversion coefficients (2027-2028)")}
+          </h3>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="border-b border-gray-200 dark:border-gray-700 text-left text-gray-500 dark:text-gray-400">
+                  <th className="pb-2 pr-3 font-medium">{tr("età", "Age")}</th>
+                  <th className="pb-2 font-medium text-right">{tr("Coefficiente", "Coefficient")}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                {[57,58,59,60,61,62,63,64,65,66,67,68,69,70,71].map((eta) => (
+                  <tr key={eta} className={eta === etaPensionamento ? 'bg-brand/5 dark:bg-brand/10 font-bold text-brand' : 'text-gray-700 dark:text-gray-300'}>
+                    <td className="py-1 pr-3">{lang === 'en' ? eta : <>{eta} anni</>}</td>
+                    <td className="py-1 text-right">{formatNumber(COEFFICIENTI_TRASFORMAZIONE_2027[eta] * 100, 3)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+            {tr("In vigore dal 1° gennaio 2027. Il simulatore li applica quando il pensionamento stimato cade dal 2027 in poi; per un pensionamento nel 2026 applica i coefficienti 2025-2026. Fonte: Decreto direttoriale del Ministero del Lavoro, di concerto con il MEF, 16 ottobre 2026.", "In force from 1 January 2027. The calculator applies them when your estimated retirement falls in 2027 or later; for retirement in 2026 it applies the 2025-2026 coefficients. Source: directorial decree of the Ministry of Labour, jointly with the MEF, 16 October 2026.")}
           </p>
         </div>
       </div>
