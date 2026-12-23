@@ -317,7 +317,7 @@ export default function Pensione({ lang = 'it' }: { lang?: Lang }) {
             </table>
           </div>
           <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-            {tr("Fonte: Decreto MEF 20 novembre 2023, Gazzetta Ufficiale.", "Source: MEF decree of 20 November 2023, Gazzetta Ufficiale.")}
+            {tr("Fonte: Decreto MEF 20 novembre 2024, Gazzetta Ufficiale.", "Source: MEF decree of 20 November 2024, Gazzetta Ufficiale.")}
           </p>
         </div>
 

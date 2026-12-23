@@ -3,6 +3,11 @@ import FAQFisarmonica from '../../components/ui/FAQFisarmonica.astro';
 import CalcolatoreLayout from '../../layouts/CalcolatoreLayout.astro';
 import StipendioNetto from '../../components/calcolatori/StipendioNetto';
 import { SITE } from '../../config';
+import { calcolaStipendio } from '../../lib/irpef-engine';
+
+// Practical examples: same calculation as the /en/salary/ pages (Lombardy, 13 pay periods)
+const netExample = (ral: number) =>
+  Math.round(calcolaStipendio({ ral, regione: 'LOM', mensilita: 13 }).nettoMensile).toLocaleString('en-US');
 import { canonicalURL } from '../../lib/seo';
 
 const lang = 'en' as const;
@@ -160,11 +165,11 @@ const faqs = [
       </p>
       <h3>Examples for common salary levels</h3>
       <ul>
-        <li><strong>RAL €25,000:</strong> monthly net approximately €1,540 (13 pay periods)</li>
-        <li><strong>RAL €30,000:</strong> monthly net approximately €1,780 (13 pay periods)</li>
-        <li><strong>RAL €40,000:</strong> monthly net approximately €2,260 (13 pay periods)</li>
-        <li><strong>RAL €50,000:</strong> monthly net approximately €2,690 (13 pay periods)</li>
-        <li><strong>RAL €60,000:</strong> monthly net approximately €3,120 (13 pay periods)</li>
+        <li><strong>RAL €25,000:</strong> monthly net approximately €{netExample(25_000)} (13 pay periods)</li>
+        <li><strong>RAL €30,000:</strong> monthly net approximately €{netExample(30_000)} (13 pay periods)</li>
+        <li><strong>RAL €40,000:</strong> monthly net approximately €{netExample(40_000)} (13 pay periods)</li>
+        <li><strong>RAL €50,000:</strong> monthly net approximately €{netExample(50_000)} (13 pay periods)</li>
+        <li><strong>RAL €60,000:</strong> monthly net approximately €{netExample(60_000)} (13 pay periods)</li>
       </ul>
       <p>
         These values are approximate, calculated using the Lombardia region. Your actual net pay depends on your region, municipality, and family situation, use the calculator above for an accurate result.

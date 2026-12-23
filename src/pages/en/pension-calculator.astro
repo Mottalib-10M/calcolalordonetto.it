@@ -18,7 +18,7 @@ const breadcrumbs = [
 const faqs = [
   { question: 'How is the pension calculated under the contributory system?', answer: 'The calculation is based on three elements: (1) the montante contributivo (contribution pot), which is the sum of all contributions paid (33% of RAL for employees) revalued annually based on GDP growth; (2) the coefficiente di trasformazione (transformation coefficient), which depends on your age at retirement; (3) the gross annual pension = pot × coefficient. The net pension is obtained by subtracting IRPEF income tax, regional and municipal surcharges, while accounting for pensioner-specific tax deductions. Italian pensions are paid over 13 monthly installments, with the 13th-month payment (tredicesima) arriving in December.' },
   { question: 'How much will my pension be compared to my salary?', answer: 'The replacement rate (tasso di sostituzione: net pension divided by last net salary) for an employee under the pure contributory system is around 55–65% with a continuous career. This means your pension will cover approximately 60% of your working-life standard of living. For self-employed workers the rate is even lower (35–45%) due to the lower contribution rate. This is why enrolling in a supplementary pension fund (fondo pensione complementare) is strongly recommended, especially for expats who may have fewer years of Italian contributions.' },
-  { question: 'What are the coefficienti di trasformazione (transformation coefficients)?', answer: 'The coefficienti di trasformazione convert the accumulated contribution pot into an annual pension annuity. They are calculated by the MEF (Ministry of Economy and Finance) based on life expectancy data and updated every two years. The higher your retirement age, the higher the coefficient: at 57 it is 4.204%, at 67 it is 5.608%, and at 71 it is 6.510%. This is because retiring later means a shorter expected payout period, so each annual payment is larger. The coefficients tend to decrease over time as life expectancy increases, meaning future retirees will need a larger pot to achieve the same pension level.' },
+  { question: 'What are the coefficienti di trasformazione (transformation coefficients)?', answer: 'The coefficienti di trasformazione convert the accumulated contribution pot into an annual pension annuity. They are calculated by the MEF (Ministry of Economy and Finance) based on life expectancy data and updated every two years. The higher your retirement age, the higher the coefficient: from 1 January 2027, at 57 it is 4.153%, at 67 it is 5.514%, and at 71 it is 6.382% (in 2025-2026: 4.204%, 5.608% and 6.510%). This is because retiring later means a shorter expected payout period, so each annual payment is larger. The coefficients tend to decrease over time as life expectancy increases, meaning future retirees will need a larger pot to achieve the same pension level.' },
   { question: 'Should I enroll in a supplementary pension fund (fondo pensione)?', answer: 'In the vast majority of cases, yes. The benefits are substantial: tax-deductible contributions up to €5,164/year (saving 23% to 43% on IRPEF), additional employer matching (for fondi negoziali), reduced tax on investment returns (20% vs 26%), and favorable taxation on payouts (9–15% vs ordinary IRPEF rates). Not joining your sector\'s negotiated fund means forfeiting the employer\'s matching contribution, which is effectively lost compensation. This is especially important for workers under the contributory system, where the public pension replacement rate is significantly lower than under the old earnings-related system.' },
   { question: 'Where can I check my actual contribution pot (montante contributivo)?', answer: 'You can check your contribution history and accumulated pot through the "La mia pensione futura" (My Future Pension) service on the INPS portal (inps.it), accessible with SPID (digital identity), CIE (electronic ID card), or CNS (national services card). The service shows all contributions paid, the revalued pot, and provides a pension estimate based on various career scenarios. It is the most reliable source for verifying your actual pension situation. As a foreign national working in Italy, you will need to obtain a SPID identity to access this service, the process typically requires a valid Italian codice fiscale and a residence permit.' },
   { question: 'When can I take early retirement (pensione anticipata)?', answer: 'The standard pensione anticipata (early retirement pension) requires 42 years and 10 months of contributions for men and 41 years and 10 months for women, regardless of age. Someone who started working at age 20 could theoretically take early retirement around age 63. Additional channels include Quota 103 (age 62 + 41 years of contributions), Opzione Donna (for female workers meeting specific criteria), and APE Sociale (for workers in hardship conditions). Each channel has different requirements and potential penalties, so it is advisable to consult a patronato (free social assistance office) or the INPS website to evaluate your specific situation. Note that for most expats, the high contribution years required make early retirement through the Italian system unlikely unless combined with foreign contribution periods via bilateral agreements.' },
@@ -139,8 +139,9 @@ const faqs = [
       </p>
       <p>
         These coefficients are updated every two years by the MEF (Ministero dell'Economia e delle Finanze,
-        the Ministry of Economy and Finance) based on life expectancy data published by ISTAT. The most
-        recent update, valid for the 2025-2026 biennium, was issued with the Decree of 20 November 2024.
+        the Ministry of Economy and Finance) based on life expectancy data published by ISTAT. The
+        update valid for the 2025-2026 biennium (table below) was issued with the Decree of 20 November 2024;
+        the one in force from 1 January 2027 with the Decree of 16 October 2026 (2027-2028 table further down).
         As life expectancy increases over time, the coefficients tend to decrease, meaning future retirees
         will receive a lower annual pension for the same accumulated pot.
       </p>
@@ -295,11 +296,11 @@ const faqs = [
         &euro;480,000&ndash;520,000.
       </p>
       <p>
-        Applying the transformation coefficient at age 67 (5.608%), the gross annual pension is
-        approximately &euro;26,900&ndash;29,200, corresponding to roughly &euro;2,070&ndash;2,245 gross
+        Applying the transformation coefficient at age 67 in force from 2027 (5.514%), the gross annual pension is
+        approximately &euro;26,500&ndash;28,700, corresponding to roughly &euro;2,035&ndash;2,205 gross
         per month over 13 monthly payments (Italian pensions include a <em>tredicesima</em>, or 13th-month
         payment, in December). After IRPEF income tax and regional/municipal surcharges, the net monthly
-        pension is around &euro;1,680&ndash;1,820.
+        pension is around &euro;1,650&ndash;1,790.
       </p>
       <p>
         The <strong>replacement rate</strong> (<em>tasso di sostituzione</em>, the ratio of net
@@ -433,8 +434,8 @@ const faqs = [
           </tr>
           <tr>
             <td class="px-4 py-3 text-gray-700 dark:text-gray-300">Coefficient at age 67</td>
-            <td class="px-4 py-3 text-gray-700 dark:text-gray-300">5.608%</td>
-            <td class="px-4 py-3 text-gray-700 dark:text-gray-300">Decree of 20/11/2024</td>
+            <td class="px-4 py-3 text-gray-700 dark:text-gray-300">5.608% (2026); 5.514% from 2027</td>
+            <td class="px-4 py-3 text-gray-700 dark:text-gray-300">Decrees of 20/11/2024 and 16/10/2026</td>
           </tr>
           <tr>
             <td class="px-4 py-3 text-gray-700 dark:text-gray-300">Old-age pension age (<em>pensione di vecchiaia</em>)</td>
@@ -453,7 +454,7 @@ const faqs = [
           </tr>
           <tr>
             <td class="px-4 py-3 text-gray-700 dark:text-gray-300">Contribution ceiling 2026 (<em>massimale contributivo</em>)</td>
-            <td class="px-4 py-3 text-gray-700 dark:text-gray-300">~&euro;120,607</td>
+            <td class="px-4 py-3 text-gray-700 dark:text-gray-300">&euro;122,295</td>
             <td class="px-4 py-3 text-gray-700 dark:text-gray-300">INPS (ISTAT-adjusted)</td>
           </tr>
           <tr>
@@ -663,7 +664,8 @@ const faqs = [
           The <em>coefficienti di trasformazione</em> convert the accumulated contribution pot into an
           annual pension annuity. They are calculated by the MEF (Ministry of Economy and Finance) based
           on life expectancy data and updated every two years. The higher your retirement age, the higher
-          the coefficient: at 57 it is 4.204%, at 67 it is 5.608%, and at 71 it is 6.510%. This is
+          the coefficient: from 1 January 2027, at 57 it is 4.153%, at 67 it is 5.514%, and at 71 it is
+          6.382% (in 2025-2026: 4.204%, 5.608% and 6.510%). This is
           because retiring later means a shorter expected payout period, so each annual payment is larger.
           The coefficients tend to decrease over time as life expectancy increases, meaning future retirees
           will need a larger pot to achieve the same pension level.

@@ -3,6 +3,11 @@ import FAQFisarmonica from '../components/ui/FAQFisarmonica.astro';
 import CalcolatoreLayout from '../layouts/CalcolatoreLayout.astro';
 import StipendioNetto from '../components/calcolatori/StipendioNetto';
 import { SITE } from '../config';
+import { calcolaStipendio } from '../lib/irpef-engine';
+
+// Esempi pratici: stesso calcolo delle pagine /ral/ (Lombardia, 13 mensilità)
+const nettoEsempio = (ral: number) =>
+  Math.round(calcolaStipendio({ ral, regione: 'LOM', mensilita: 13 }).nettoMensile).toLocaleString('it-IT', { useGrouping: 'always' });
 
 const title = "Stipendio Netto 2026: da Lordo a Netto in Busta Paga";
 const description = "Calcola il netto mensile in busta paga dalla RAL lorda. IRPEF 2026, INPS 9,19%, addizionali regionali e comunali, cuneo fiscale e detrazioni lavoro dipendente.";
@@ -167,11 +172,11 @@ const faqs = [
       </p>
       <h3>Esempi pratici</h3>
       <ul>
-        <li><strong>RAL 25.000 &euro;:</strong> netto mensile circa 1.540 &euro; (su 13 mensilità)</li>
-        <li><strong>RAL 30.000 &euro;:</strong> netto mensile circa 1.780 &euro; (su 13 mensilità)</li>
-        <li><strong>RAL 40.000 &euro;:</strong> netto mensile circa 2.260 &euro; (su 13 mensilità)</li>
-        <li><strong>RAL 50.000 &euro;:</strong> netto mensile circa 2.690 &euro; (su 13 mensilità)</li>
-        <li><strong>RAL 60.000 &euro;:</strong> netto mensile circa 3.120 &euro; (su 13 mensilità)</li>
+        <li><strong>RAL 25.000 &euro;:</strong> netto mensile circa {nettoEsempio(25_000)} &euro; (su 13 mensilità)</li>
+        <li><strong>RAL 30.000 &euro;:</strong> netto mensile circa {nettoEsempio(30_000)} &euro; (su 13 mensilità)</li>
+        <li><strong>RAL 40.000 &euro;:</strong> netto mensile circa {nettoEsempio(40_000)} &euro; (su 13 mensilità)</li>
+        <li><strong>RAL 50.000 &euro;:</strong> netto mensile circa {nettoEsempio(50_000)} &euro; (su 13 mensilità)</li>
+        <li><strong>RAL 60.000 &euro;:</strong> netto mensile circa {nettoEsempio(60_000)} &euro; (su 13 mensilità)</li>
       </ul>
       <p>
         I valori indicati sono approssimativi e calcolati con la regione Lombardia. Il tuo netto effettivo dipende dalla regione, dal comune e dalla tua situazione familiare: usa il calcolatore qui sopra per ottenere un risultato preciso.
